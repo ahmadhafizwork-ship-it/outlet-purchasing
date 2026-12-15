@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مقسم ملفات PDF بعد المسح</title>
+<script>window.__CL=function(){var pc;try{if(parent!==window&&parent.claude&&parent.claude.use)pc=parent.claude}catch(e){}if(!pc)return window.claude;return{use:function(n){return pc.use(n).then(function(ns){if(!ns||n!=="downloads")return ns;return{save:async function(o){var d=o.data,P=parent;if(typeof d!=="string"){var ab=d.arrayBuffer?await d.arrayBuffer():(d.buffer?d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength):d);d=new P.Blob([new P.Uint8Array(ab)],{type:o.data.type||""})}return ns.save(Object.assign({},o,{data:d}))}}})}}};try{if(parent!==window){document.documentElement.classList.add("embed");}}catch(e){}</script><style>.embed .brand,.embed .top .logo{display:none}</style>
+
+<meta name="claude:search" content="أداة تقسم ملف PDF لطلبات الشراء فيه أكثر من شركة إلى ملف PDF لكل شركة، بقراءة سطر البيان أعلى كل صفحة. تسحب الملف فتظهر الشركات وصفحاتها مع زر تحميل لكل ملف أو تحميل الكل مضغوط. صفحة عربية من اليمين لليسار بلون وردي وأسود وشعار أوت لت العناية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4eef1,#171214);--panel:light-dark(#fff,#221b1e);--ink:light-dark(#1d1619,#f3ecef);--mute:light-dark(#6d5f65,#b6a6ad);--pink:#c2185b;--soft:light-dark(#fde0ef,#4a2234);--line:light-dark(#e6d6de,#3a2e33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 6px;font-weight:800}
+p{margin:0}.mute{color:var(--mute)}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--bg:light-dark(#ffffff,#0f0c0e);--panel:light-dark(#fdf0f7,#1a1218);--ink:light-dark(#111114,#f3eef1);--mute:light-dark(#5e5560,#b5a9b0);--pink:#ee208b;--soft:light-dark(#fbd9eb,#3a1a2b);--line:light-dark(#f3cfe2,#3a2632)}
+body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+header.uni{background:#0d0d0f;color:#fff;border-bottom:5px solid var(--pink);margin:-24px calc(50% - 50vw) 22px;padding:22px calc(50vw - 50% + 16px) 24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+header.uni .ttl{flex:1 1 320px}
+header.uni h1{font-size:clamp(30px,5vw,46px);font-weight:700}
+header.uni h1 em{font-style:normal;color:var(--pink)}
+header.uni .mute{color:#fff;opacity:.85;margin-top:6px;max-width:62ch}
+header.uni .brand{flex:0 0 100%;margin:0}
+</style>
+<style>.guide{background:rgba(238,32,139,.14);border:1px solid rgba(238,32,139,.45);border-radius:14px;padding:12px 16px;color:#fff;font-size:14.5px;line-height:1.7;max-width:380px;flex:1 1 300px}.guide b{display:block;color:#ff9fd0;font-size:15px;margin-bottom:2px}.guide p{margin:0!important;opacity:1!important;max-width:none!important;color:#f3e7ee!important}</style>
+<style>.gbtn{margin-top:10px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid #ee208b;background:#ee208b;color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.gbtn:hover{background:#c2185b}.gbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}.gmsg{display:block;font-size:12.5px;color:#ffd3ea;margin-top:4px;min-height:1em}</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+header{margin-bottom:18px}
+.brand{display:flex;justify-content:center;background:#000;border-radius:16px;padding:18px;margin-bottom:18px}
+.brand img{width:min(100%,380px);height:auto;display:block}
+#drop{display:grid;place-items:center;text-align:center;gap:10px;min-height:220px;border:3px dashed var(--pink);border-radius:18px;background:var(--panel);padding:28px;cursor:pointer}
+#drop.over{background:var(--soft)}
+#drop b{font-size:22px}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:10px;padding:10px 20px;min-height:44px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,input:focus-visible,#drop:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.dt{display:flex;gap:8px;align-items:center;font-weight:700}
+.dt input{width:9.5em;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;direction:ltr;text-align:center;background:var(--panel);color:var(--ink)}
+</style>
+<header class="uni">
+<div class="brand"><img src="logo.png" alt="أوت لت العناية"></div>
+<div class="ttl"><h1>مقسم ملفات <em>PDF بعد المسح</em></h1>
+<p class="mute">اسحب ملف PDF فيه طلبات أكثر من شركة. الأداة تقرأ سطر «البيان» فقط أعلى كل صفحة، وتطلع لكل شركة ملف باسم: طلب شراء + اسم البيان + التاريخ.</p></div>
+<div class="guide" role="note"><b>طريقة الاستخدام</b><p>مخصص لطلبات شراء أوتليت فقط. امسح الطلبات كلها في ملف PDF واحد، والأداة تقرأ سطر «البيان» أعلى كل صفحة وتفصل كل شركة في ملف لوحدها.</p><button type="button" class="gbtn" id="gSample" data-f="samples/split.pdf" data-n="شكل الملف الافتراضي - طلبات شراء أوتليت.pdf">⬇ شكل الملف الافتراضي بعد التنزيل</button><span class="gmsg" id="gMsg">نموذج طلبين لمورّدين، ومحدد عليه سطر «البيان» اللي تقرأه الأداة.</span></div>
+
+</header>
+<label id="drop" for="file" tabindex="0">
+<b>اسحب ملف PDF هنا</b>
+<span class="mute" id="fname">أو اضغط لاختيار الملف</span>
+<span class="btn" id="pick">اختيار ملف</span>
+</label>
+<input id="file" type="file" accept="application/pdf,.pdf">
+
+<style>
+#status{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:22px 0 0}
+#msg{font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:12px 0 18px}
+.bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .2s}
+.list{display:grid;gap:14px}
+.co{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center}
+.co img{grid-column:1/-1;width:100%;max-height:46px;object-fit:contain;object-position:right;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.co input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:16px;font-weight:700}
+.co small{grid-column:1/-1;color:var(--mute)}
+.co button{background:var(--pink);color:#fff;border:0;border-radius:10px;padding:10px 20px;min-height:44px;font-weight:700;cursor:pointer}
+.co.warn{border:2px solid var(--pink);background:var(--soft)}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
+@media(max-width:600px){.co{grid-template-columns:1fr}}
+</style>
+<div id="status"><span id="msg">جاهز. اسحب الملف للبدء.</span>
+<span class="dt">التاريخ <input id="date" inputmode="numeric" aria-label="التاريخ"></span>
+<button class="btn" id="all" disabled>تحميل الكل (ZIP)</button></div>
+<div class="bar"><i id="prog"></i></div>
+<div class="list" id="list"><p class="empty">بعد الرفع تظهر هنا الشركات، وتقدر تعدّل اسم أي شركة قبل التحميل.</p></div>
+</div>
+
+<script src="lib/pdf.min.js"></script>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/tesseract.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const BOX=[0.12,0.148,0.62,0.178]; // left, top, right, bottom of "البيان" line
+const base=new URL('lib/',location.href).href;
+pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';
+const now=new Date(),p2=n=>String(n).padStart(2,'0');
+$('date').value=`${p2(now.getDate())}-${p2(now.getMonth()+1)}-${now.getFullYear()}`;
+let groups=[],srcBytes=null,ocr=null,dl;
+try{__CL().use('downloads').then(d=>dl=d).catch(()=>{})}catch(e){}
+
+const say=t=>$('msg').textContent=t;
+const prog=f=>$('prog').style.width=(f*100)+'%';
+const clean=s=>s.replace(/[\\/:*?"<>|#&'()]/g,'').replace(/\s+/g,' ').trim();
+const fname=g=>`طلب شراء ${clean(g.name)||'بدون اسم'} ${clean($('date').value)}.pdf`;
+
+async function getOcr(){
+  if(ocr)return ocr;
+  say('تجهيز قارئ النص (أول مرة فقط)…');
+  ocr=await Tesseract.createWorker('ara',1,{workerPath:base+'tw.js',workerBlobURL:false,corePath:base+'core/',langPath:base+'lang',gzip:true,cacheMethod:'none'});
+  await ocr.setParameters({tessedit_pageseg_mode:'7'});
+  return ocr;
+}
+
+async function stripOf(page){
+  const vp1=page.getViewport({scale:1});
+  const s=2400/vp1.width,vp=page.getViewport({scale:s});
+  const x=BOX[0]*vp.width,y=BOX[1]*vp.height,w=(BOX[2]-BOX[0])*vp.width,h=(BOX[3]-BOX[1])*vp.height;
+  const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);
+  const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+  await page.render({canvasContext:ctx,viewport:vp,transform:[1,0,0,1,-x,-y]}).promise;
+  const W=c.width,H=c.height,d=ctx.getImageData(0,0,W,H).data;let dark=0,x0=W,x1=0,y0=H,y1=0;
+  for(let yy=0;yy<H;yy+=2)for(let xx=0;xx<W;xx+=2){const k=(yy*W+xx)*4;if(d[k]+d[k+1]+d[k+2]<300){dark++;if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}}
+  const ink=dark/((W/2)*(H/2));
+  if(dark<20)return {c,ink};
+  const P=24,cw=Math.min(W,x1-x0+2*P),ch=Math.min(H,y1-y0+2*P),t=document.createElement('canvas');t.width=cw;t.height=ch;
+  const tc=t.getContext('2d');tc.fillStyle='#fff';tc.fillRect(0,0,cw,ch);tc.drawImage(c,Math.max(0,x0-P),Math.max(0,y0-P),cw,ch,0,0,cw,ch);
+  return {c:t,ink};
+}
+
+async function run(file){
+  groups=[];render();$('all').disabled=true;prog(0);
+  $('fname').textContent=file.name;
+  srcBytes=new Uint8Array(await file.arrayBuffer());
+  const pdf=await pdfjsLib.getDocument({data:srcBytes.slice()}).promise;
+  const n=pdf.numPages;let ocrOk=true;
+  try{await getOcr()}catch(e){ocrOk=false;console.error(e)}
+  for(let i=1;i<=n;i++){
+    say(`قراءة البيان: صفحة ${i} من ${n}`);
+    const {c,ink}=await stripOf(await pdf.getPage(i));
+    let name=null,isNew=false;
+    if(ink>0.004){
+      if(ocrOk){
+        isNew=true;
+        for(const psm of ['7','6','13']){
+          await ocr.setParameters({tessedit_pageseg_mode:psm});
+          const t=(await ocr.recognize(c)).data.text.trim();
+          const m=t.match(/البيان\s*[:：.]?\s*(.+)/);
+          if(m){name=m[1].replace(/^[\s:.]+|[\s:.]+$/g,'');break}
+        }
+      }else{isNew=true;name=''}
+    }
+    if(isNew||!groups.length)groups.push({name:name||'',pages:[i],img:c.toDataURL('image/jpeg',.7),warn:!name});
+    else groups[groups.length-1].pages.push(i);
+    prog(i/n);render();
+  }
+  say(`تم: ${groups.length} شركة من ${n} صفحة`+(ocrOk?'':' — قارئ النص ما اشتغل، اكتب الأسماء يدوياً'));
+  $('all').disabled=false;
+}
+
+function render(){
+  const L=$('list');
+  if(!groups.length){L.innerHTML='<p class="empty">بعد الرفع تظهر هنا الشركات، وتقدر تعدّل اسم أي شركة قبل التحميل.</p>';return}
+  L.innerHTML='';
+  groups.forEach((g,k)=>{
+    const d=document.createElement('div');d.className='co'+(g.warn?' warn':'');
+    const im=document.createElement('img');im.src=g.img;im.alt='سطر البيان';
+    const inp=document.createElement('input');inp.value=g.name;inp.placeholder='اكتب اسم الشركة';inp.setAttribute('aria-label','اسم الشركة');
+    inp.oninput=()=>{g.name=inp.value;g.warn=!g.name;d.classList.toggle('warn',g.warn)};
+    const b=document.createElement('button');b.textContent='تحميل PDF';b.onclick=()=>one(k,b);
+    const sm=document.createElement('small');sm.textContent=`الصفحات: ${g.pages.join('، ')} (${g.pages.length} صفحة)`;
+    d.append(im,inp,b,sm);L.append(d);
+  });
+}
+
+async function build(g){
+  const src=await PDFLib.PDFDocument.load(srcBytes);
+  const out=await PDFLib.PDFDocument.create();
+  (await out.copyPages(src,g.pages.map(p=>p-1))).forEach(p=>out.addPage(p));
+  return out.save();
+}
+
+async function save(filename,data,mime){
+  if(dl){try{await dl.save({filename,data});return true}catch(e){console.warn(e);return false}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=filename;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);return true;
+}
+
+async function one(k,b){
+  const g=groups[k],t=b.textContent;b.textContent='…';
+  try{await save(fname(g),await build(g),'application/pdf')}finally{b.textContent=t}
+}
+
+$('all').onclick=async()=>{
+  const b=$('all');b.disabled=true;say('تجهيز الملف المضغوط…');
+  try{
+    const z=new JSZip(),used={};
+    for(const g of groups){let f=fname(g);if(used[f])f=f.replace(/\.pdf$/,` (${++used[f]}).pdf`);else used[f]=1;z.file(f,await build(g))}
+    const data=await z.generateAsync({type:'uint8array'});
+    await save(`طلبات الشراء ${clean($('date').value)}.zip`,data,'application/zip');
+    say(`تم تجهيز ${groups.length} ملف`);
+  }catch(e){console.error(e);say('صار خطأ أثناء التجهيز')}
+  b.disabled=false;
+};
+
+const fi=$('file'),dr0=$('drop');
+fi.onchange=()=>fi.files[0]&&run(fi.files[0]).catch(e=>{console.error(e);say('ما قدرت أقرأ الملف')});
+dr0.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
+const dr=$('drop');
+dr.ondragover=e=>{e.preventDefault();dr.classList.add('over')};
+dr.ondragleave=()=>dr.classList.remove('over');
+dr.ondrop=e=>{e.preventDefault();dr.classList.remove('over');const f=e.dataTransfer.files[0];if(f)run(f).catch(e=>{console.error(e);say('ما قدرت أقرأ الملف')})};
+}
+</script>
+<script>
+{const b=document.getElementById('gSample'),m=document.getElementById('gMsg');let cap=null;
+try{__CL().use('downloads').then(d=>cap=d).catch(()=>{})}catch(e){}
+if(b)b.onclick=async()=>{m.textContent='جاري التجهيز…';try{const r=await fetch(b.dataset.f);if(!r.ok)throw new Error(r.status);const blob=await r.blob();
+if(cap){try{await cap.save({filename:b.dataset.n,data:blob});m.textContent='تم التنزيل';return}catch(e){if(e&&e.code==='declined'){m.textContent='تم الإلغاء';return}}}
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=b.dataset.n;document.body.appendChild(a);a.click();a.remove();m.textContent='';}catch(e){m.textContent='ما قدرت أنزّل الملف'}};}
+</script>
+</body>
+</html>
