@@ -164,6 +164,6 @@ show(location.hash.slice(1));
 </script>
 <script>
 // وجوه خافتة تطلع من تحت لفوق في خلفية الرئيسية
-{const fx=document.getElementById('hfx');if(fx&&!matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<18;i++){const im=new Image();im.src='face.png';im.alt='';const s=40+Math.random()*110,dur=22+Math.random()*26;im.style.cssText='left:'+(Math.random()*96)+'%;width:'+s+'px;animation-duration:'+dur+'s;animation-delay:'+(-Math.random()*dur)+'s;--o:'+(0.12+Math.random()*0.10).toFixed(3)+';--r:'+((Math.random()*40-20)|0)+'deg';fx.appendChild(im)}}}
+{const fx=document.getElementById('hfx');if(fx&&!matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<18;i++){const im=new Image();im.src='face.png';im.alt='';const s=40+Math.random()*110,dur=22+Math.random()*26;im.style.cssText='left:'+(Math.random()*96)+'%;width:'+s+'px;animation-duration:'+dur+'s;animation-delay:'+(-Math.random()*dur)+'s;--o:'+[0.14,0.22,0.30][i%3]+';--r:'+((Math.random()*40-20)|0)+'deg';fx.appendChild(im)}}}
 </script></body>
 </html>
