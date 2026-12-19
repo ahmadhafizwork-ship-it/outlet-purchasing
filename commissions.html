@@ -48,7 +48,7 @@ button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:10px 1
     <div>
     <h1>حساب <em>العمولات</em></h1>
     <p>ارفع ملف العمولات بعده ملف مبيعات الفروع، وحدد الفترة، ونزّل ملف Excel فيه مجموع العمولات لكل فرع وقسم، وكله بمعادلات.</p>
-    <div class="steps"><span>١ ملف العمولات</span><span>٢ ملف المبيعات</span><span>٣ الفترة والمخازن</span><span>٤ التنزيل</span></div>
+    <div class="steps"><span>١ ملف العمولات</span><span>٢ ملف المبيعات</span><span>٣ المخازن</span><span>٤ التنزيل</span></div>
     </div>
     <div class="guide" role="note"><b>طريقة الاستخدام</b><p>ابدأ بملف العمولات (رقم الصنف، الاسم، العمولة، الباركود، القسم)، بعدها ملف المبيعات زي ما يطلع من النظام. العمولة = الكمية المباعة × سعر العمولة. المستودعات والتوالف والمتجر الإلكتروني تنشال تلقائي.</p><button type="button" class="gbtn" id="gSample">⬇ شكل الملف الافتراضي بعد التنزيل</button><span class="gmsg" id="gMsg">يوريك شكل ملف العمولات اللي بينزل لك، ببيانات وهمية.</span></div>
   </div>
@@ -142,13 +142,16 @@ tfoot td,td.t{font-weight:700;background:var(--zone)}
   <div id="info2" aria-live="polite"></div>
 </section>
 
-<section class="card" id="c3" hidden>
-  <h2>الفترة والمخازن</h2>
+<section class="card" id="cP">
+  <h2>فترة المبيعات <b>تنكتب في عنوان الملف</b></h2>
   <div class="row">
-    <div class="f hw"><label for="dFrom">من تاريخ<button type="button" class="info" aria-expanded="false" aria-label="شرح">i</button></label><span class="help" hidden>أول يوم في فترة المبيعات. يطلع في عنوان الملف واسمه. مثال: من 1-11. إذا اسم ملف المبيعات فيه «من 1-11 الى 19-12» تتعبى لحالها.</span><input type="date" id="dFrom"></div>
-    <div class="f hw"><label for="dTo">إلى تاريخ<button type="button" class="info" aria-expanded="false" aria-label="شرح">i</button></label><span class="help" hidden>آخر يوم في فترة المبيعات. مثال: الى 19-12 ← العنوان «مجموع عمولات من 1-11 الى 19-12».</span><input type="date" id="dTo"></div>
+    <div class="f hw"><label for="dFrom">بداية المبيعات<button type="button" class="info" aria-expanded="false" aria-label="شرح">i</button></label><span class="help" hidden>أول يوم في المبيعات اللي تحسب عمولتها. ينكتب في عنوان الملف واسمه. مثال: 1-11. إذا اسم ملف المبيعات فيه «من 1-11 الى 19-12» تتعبى لحالها.</span><input type="date" id="dFrom"></div>
+    <div class="f hw"><label for="dTo">نهاية المبيعات<button type="button" class="info" aria-expanded="false" aria-label="شرح">i</button></label><span class="help" hidden>آخر يوم في المبيعات. مثال: بداية 1-11 ونهاية 19-12 ← العنوان «عمولات المبيعات من 1-11 الى 19-12».</span><input type="date" id="dTo"></div>
     <p class="hint" id="ttl" style="flex:1 1 260px;margin:0 0 10px"></p>
   </div>
+</section>
+
+<section class="card" id="c3" hidden>
   <h3 class="hw" style="margin:18px 0 0;font-size:17px">المخازن الداخلة في الحساب<button type="button" class="info" aria-expanded="false" aria-label="شرح">i</button><span class="help" hidden>المستودعات (101، 103، 104، 105) والتوالف (109) والمتجر الإلكتروني (801) ما لها عمولة، فتنشال تلقائي. مثال: لو رجّعت مستودع جدة الرائدة 3، تنضاف مبيعاته للملخص.</span> <b id="whCount" style="color:var(--acc);font-size:14px"></b></h3>
   <p class="hint">المخزن اللي بدون لون ما يدخل في الحساب ولا في الملف. اضغط عليه لترجعه. اختيارك ينحفظ للمرة الجاية.</p>
   <div class="row" style="margin-top:6px"><button class="mini" id="whReset">رجّع الافتراضي</button></div>
@@ -189,6 +192,7 @@ const escH = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&
 const nh = s => String(s == null ? '' : s).replace(/\s+/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه');
 const txt = v => v == null ? '' : String(v).trim();
 const num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isNaN(n) ? 0 : n; };
+let dTouched = false;
 const DEF_EXCL = [101, 103, 104, 105, 109, 801];
 const SEC_ORDER = ['عناية بالشعر', 'عناية', 'عطور', 'فرش +معاجين', 'ميك اب'];
 const st = { comm: null, sales: null, excl: null };
@@ -276,19 +280,21 @@ hook(2, (wb, name) => {
   // التاريخ من اسم الملف إذا فيه «من 1-11 الى 19-12»
   const m = name.match(/(\d{1,2})[-\/](\d{1,2})\D+?(\d{1,2})[-\/](\d{1,2})/);
   const y = new Date().getFullYear(), p = n => String(n).padStart(2, '0');
-  if (m) { const y1 = +m[2] > +m[4] ? y - 1 : y; $('dFrom').value = y1 + '-' + p(m[2]) + '-' + p(m[1]); $('dTo').value = y + '-' + p(m[4]) + '-' + p(m[3]); }
+  if (dTouched) {} else if (m) { const y1 = +m[2] > +m[4] ? y - 1 : y; $('dFrom').value = y1 + '-' + p(m[2]) + '-' + p(m[1]); $('dTo').value = y + '-' + p(m[4]) + '-' + p(m[3]); }
   else if (!$('dTo').value) { const d = new Date(); $('dTo').value = d.toISOString().slice(0, 10); $('dFrom').value = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-01'; }
   $('drop2').classList.add('ok'); $('drop2').querySelector('strong').textContent = '✔ ' + name + ' (اضغط لتغييره)';
   $('info2').innerHTML = '<div class="stat"><div><b>' + fmt(rows.length) + '</b>سطر</div><div><b>' + fmt(new Set(rows.map(r => r.code)).size) + '</b>صنف</div><div><b>' + st.sales.whs.length + '</b>مخزن وفرع</div><div><b>' + fmt(rows.reduce((a, r) => a + r.sold, 0)) + '</b>حبة مباعة</div></div>';
-  $('c3').hidden = false; $('goBar').hidden = false;
+  $('c3').hidden = false; $('goBar').hidden = false; updTtl();
   refresh();
 });
 
 // ---- الفترة والمخازن ----
 const dm = v => { if (!v) return '…'; const [y, m, d] = v.split('-'); return (+d) + '-' + (+m); };
-const title = () => 'مجموع عمولات من ' + dm($('dFrom').value) + '  الى  ' + dm($('dTo').value);
-const fname = () => 'العمولات من ' + dm($('dFrom').value) + ' الى ' + dm($('dTo').value) + '.xlsx';
-$('dFrom').onchange = $('dTo').onchange = () => refresh();
+const title = () => 'عمولات المبيعات من ' + dm($('dFrom').value) + '  الى  ' + dm($('dTo').value);
+const fname = () => 'عمولات المبيعات من ' + dm($('dFrom').value) + ' الى ' + dm($('dTo').value) + '.xlsx';
+$('dFrom').onchange = $('dTo').onchange = () => { dTouched = true; refresh(); updTtl(); };
+function updTtl() { $('ttl').textContent = 'العنوان في الملف: «' + title() + '»'; }
+updTtl();
 function renderWhs() {
   const W = st.sales.whs;
   $('whs').innerHTML = W.map(w => { const on = !st.excl.has(w.no); return '<label class="wh' + (on ? ' on' : '') + '"><input type="checkbox" data-no="' + w.no + '"' + (on ? ' checked' : '') + '><div><b>' + escH(w.name) + '</b><span>' + w.no + ' · ' + fmt(w.rows) + ' سطر · ' + fmt(w.sold) + ' حبة</span></div></label>'; }).join('');
@@ -316,7 +322,7 @@ function calc() {
 function refresh() {
   if (!st.comm || !st.sales) return;
   renderWhs();
-  $('ttl').textContent = 'العنوان في الملف: «' + title() + '»';
+  updTtl();
   const R = calc(); st.R = R;
   const tot = {}; let all = 0;
   let h = '<thead><tr><th>اسم المخزن / الأقسام</th>' + R.secs.map(s => '<th class="n">' + escH(s) + '</th>').join('') + '<th class="n">الإجمالي</th></tr></thead><tbody>';
@@ -456,7 +462,7 @@ $('gSample').onclick = async () => {
   rows.push({ code: '003-05339999', name: 'صنف مثال بدون عمولة', unit: 'حبة', bc: '6281000000999', whNo: 301, wh: 'مخزن التحلية', sold: 4 });
   st.comm = { items, map, secs: SEC_ORDER.slice() }; st.sales = { rows, whs: W.map(w => ({ no: w[0], name: w[1] })) }; st.excl = new Set();
   $('dFrom').value = '2026-11-01'; $('dTo').value = '2026-11-30';
-  let buf; try { st.R = calc(); buf = build(); } finally { st.comm = keep.comm; st.sales = keep.sales; st.R = keep.R; st.excl = keep.excl; $('dFrom').value = keep.f; $('dTo').value = keep.t; }
+  let buf; try { st.R = calc(); buf = build(); } finally { st.comm = keep.comm; st.sales = keep.sales; st.R = keep.R; st.excl = keep.excl; $('dFrom').value = keep.f; $('dTo').value = keep.t; updTtl(); }
   const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), name = 'شكل الملف الافتراضي - حساب العمولات.xlsx';
   if (dlCap) { try { await dlCap.save({ filename: name, data: blob }); $('gMsg').textContent = 'تم التنزيل'; return; } catch (e) { if (e && e.code === 'declined') { $('gMsg').textContent = 'تم الإلغاء'; return; } } }
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); $('gMsg').textContent = 'تم التنزيل'; } catch (e) { $('gMsg').textContent = 'ما قدرت أنزّل الملف'; }
