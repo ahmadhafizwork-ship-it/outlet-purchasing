@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نظام قسم المشتريات - أوتليت</title>
+<title>بوابة أوت لت</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="claude:search" content="موقع عربي لقسم المشتريات في أوت لت العناية يجمع أدوات العمل في مكان واحد بقائمة جانبية: طلبات الشراء من تقرير المبيعات، وتنظيم ملفات المبيعات والمخزون لكل مورد، ومقسم ملفات PDF بعد المسح يفصل طلبات الشراء الممسوحة حسب الشركة، ومجهز الملفات التفصيلية، وحساب عمولات الفروع. ألوان أسود ووردي مع شعار الشركة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,15 +53,65 @@ main iframe[hidden]{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<style>.maker{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 6px 0;border-top:1px solid #2a2326;color:#d9d0d4;text-decoration:none;font-size:13px;white-space:nowrap}.maker img{width:44px;height:44px;border-radius:50%;border:2px solid #ee208b;object-fit:cover;flex:none}.maker b{color:#fff}.maker:hover b{color:#ff7fbf}.maker:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:8px}</style></head>
+<style>.maker{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 6px 0;border-top:1px solid #2a2326;color:#d9d0d4;text-decoration:none;font-size:13px;white-space:nowrap}.maker img{width:44px;height:44px;border-radius:50%;border:2px solid #ee208b;object-fit:cover;flex:none}.maker b{color:#fff}.maker:hover b{color:#ff7fbf}.maker:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:8px}</style><style>
+.logo{display:block}.logo:hover{outline:2px solid var(--acc);outline-offset:2px}.logo:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* القائمة الجانبية مخفية دائما وتطلع بزر ☰ */
+.app{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:60px minmax(0,1fr)}
+.bar{display:flex!important;align-items:center;gap:12px;background:var(--blk);color:#fff;padding:0 12px;border-bottom:3px solid var(--acc)}
+.bar b{font-size:17px;flex:1}
+.bar .hl{display:block;height:40px;border-radius:10px;background:#000;padding:4px 8px}.bar .hl img{height:100%;width:auto;display:block}
+.bar .hl:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.menu{background:none;border:0;color:#fff;height:52px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 8px;font:inherit}
+.menu:hover{background:#1f1a1d}.menu span{font-size:24px;line-height:1}.menu small{font-size:11px;color:#ffd3ea}
+.tog{display:none!important}
+aside{position:fixed;inset-block:0;inset-inline-start:0;width:min(84vw,290px);z-index:5;transform:translateX(100%);transition:transform .2s;box-shadow:0 0 30px #0008}
+.open aside{transform:none}
+.shade{position:fixed;inset:0;background:#0008;z-index:4;display:none}.open .shade{display:block}
+main{height:auto!important;min-height:0}
+.app.ishome{grid-template-rows:minmax(0,1fr)}.app.ishome .bar{display:none!important}
+/* الصفحة الرئيسية */
+.home{position:absolute;inset:0;overflow-y:auto;padding:0 0 40px;background:var(--bg)}
+.home[hidden]{display:none}
+.hhero{background:var(--blk);color:#fff;border-bottom:5px solid var(--acc);padding:40px 24px 34px;text-align:center}
+.hhero img{width:min(460px,80vw);height:auto;display:block;margin:0 auto 18px}
+.hhero h1{margin:0 0 6px;font-size:clamp(28px,4vw,42px);line-height:1.15}.hhero h1 em{font-style:normal;color:var(--acc)}
+.hhero p{margin:0;opacity:.85;font-size:17px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px;padding:32px;max-width:1200px;margin:0 auto}
+.hcard{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:20px;border-radius:18px;background:light-dark(#fff,#1a1518);border:1px solid light-dark(#f1d3e3,#3a2a33);color:inherit;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.05);transition:transform .15s,box-shadow .15s,border-color .15s}
+.hcard:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 10px 24px rgba(238,32,139,.2)}
+.hcard:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.hcard i{display:grid;place-items:center;width:70px;height:70px;border-radius:18px;background:var(--acc);color:#fff}
+.hcard i svg{width:36px;height:36px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hcard b{font-size:18px;line-height:1.4}
+.hcard span{font-size:13.5px;line-height:1.6;color:light-dark(#5f5359,#b9aab1)}
+.hmk{display:flex;justify-content:center;padding:6px 0 10px}.hmk .maker{border:0;margin:0;color:light-dark(#5f5359,#d9d0d4)}.hmk .maker b{color:inherit}
+@media(max-width:600px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:18px 12px}.hcard{padding:12px;gap:8px}.hcard i{width:54px;height:54px}.hcard i svg{width:28px;height:28px}.hcard b{font-size:15px}.hcard span{display:none}}
+</style><style>
+.home{background:#000!important;color:#fff;overflow-x:hidden}
+.hfx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hfx img{position:absolute;bottom:-160px;opacity:0;animation:rise linear infinite;will-change:transform}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translateY(calc(-100vh - 320px)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.hfx{display:none}}
+.home .hhero,.home .hgrid,.home .hmk{position:relative;z-index:1}
+.home .hhero{background:none;border:0;padding:70px 24px 10px}
+.home .hhero img{width:min(300px,62vw);margin:0 auto 22px;filter:drop-shadow(0 6px 30px rgba(238,32,139,.25))}
+.home .hhero h1{color:#fff;font-size:clamp(28px,4vw,40px)}
+.home .hhero p{color:#d9cfd4}
+.home .hgrid{margin-top:46px}
+.home .hcard{background:rgba(255,255,255,.04);border:1px solid rgba(238,32,139,.35);color:#fff;backdrop-filter:blur(2px)}
+.home .hcard:hover{background:rgba(238,32,139,.10);border-color:#ee208b}
+.home .hcard span{color:#c9bcc3}
+.home .hmk .maker{color:#d9d0d4}.home .hmk .maker b{color:#fff}
+</style></head>
 <body>
 <div class="app" id="app">
-<div class="bar"><button class="menu" id="menu" aria-label="قائمة الخدمات" aria-expanded="false"><span>☰</span><small>قائمة الخدمات</small></button><b id="cur">طلبات الشراء</b></div>
+<div class="bar"><button class="menu" id="menu" aria-label="قائمة الخدمات" aria-expanded="false"><span>☰</span><small>قائمة الخدمات</small></button><a class="hl" href="#home" title="الصفحة الرئيسية"><img src="logo.png" alt="الرئيسية"></a><b id="cur">طلبات الشراء</b></div>
 <aside id="side">
  <button class="tog" id="tog" aria-expanded="true" aria-controls="nav"><span>☰</span><small>قائمة الخدمات</small></button>
- <div class="logo"><img src="logo.png" alt="أوت لت العناية"></div>
- <div class="sys">نظام قسم المشتريات</div>
+ <a class="logo" href="#home" title="الصفحة الرئيسية"><img src="logo.png" alt="أوت لت العناية · الصفحة الرئيسية"></a>
+ <div class="sys">بوابة أوت لت</div>
  <nav id="nav">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>الرئيسية</a>
   <a href="#orders" data-v="orders"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11l2-8H6.3"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>طلبات الشراء</a>
   <a href="#stock" data-v="stock"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>تنظيم مبيعات ومخزون</a>
   <a href="#split" data-v="split"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M12 10v6"/></svg>مقسم ملفات PDF بعد المسح</a>
@@ -72,7 +122,12 @@ main iframe[hidden]{display:none}
  <div class="foot">أوت لت العناية · قسم المشتريات</div>
 </aside>
 <div class="shade" id="shade"></div>
-<main id="main"></main>
+<main id="main"><section id="home" class="home" hidden>
+ <div class="hfx" id="hfx" aria-hidden="true"></div>
+ <div class="hhero"><img src="logo-dark.png" alt="أوت لت العناية · Care Outlet"><h1 id="siteName">بوابة أوت لت</h1><p>اختر الخدمة اللي تبغاها</p></div>
+ <div class="hgrid" id="hgrid"></div>
+ <div class="hmk"><a class="maker" href="https://ahmad-hafiz-site.pages.dev/#" target="_blank" rel="author noopener"><img src="ahmad-hafiz.webp" alt="أحمد حافظ" width="44" height="44"><span>تم إنشاؤه بواسطة <b>أحمد حافظ</b></span></a></div>
+</section></main>
 </div>
 <script>
 {
@@ -80,9 +135,15 @@ const V={orders:'orders.html',stock:'stock.html',split:'split.html',detail:'deta
 const app=document.getElementById('app'),main=document.getElementById('main'),frames={};
 const links=[...document.querySelectorAll('#nav a')];
 const theme=f=>{try{const t=document.documentElement.getAttribute('data-theme'),r=f.contentDocument.documentElement;t?r.setAttribute('data-theme',t):r.removeAttribute('data-theme')}catch(e){}};
+const home=document.getElementById('home');
+const DESC={orders:'ارفع تقرير المبيعات والمخزون، وينزل لك ملف طلب الشراء جاهز: الملخص والطلبات والمستودع.',stock:'رتّب ملف المبيعات والمخزون، وإذا فيه أكثر من شركة يفصل كل شركة في ملف لوحدها.',split:'ملف PDF ممسوح فيه طلبات كثيرة؟ يقسمه لكل شركة في ملف باسمها.',detail:'من ملف طلب الفروع يطلع لك الملف التفصيلي حسب الفروع بنفس النموذج.',comm:'ارفع ملف العمولات وملف المبيعات، ويحسب لك العمولة: الكمية المباعة × سعر العمولة.'};
+{const g=document.getElementById('hgrid');links.filter(a=>V[a.dataset.v]).forEach(a=>{const c=document.createElement('a');c.className='hcard';c.href='#'+a.dataset.v;const i=document.createElement('i');i.appendChild(a.querySelector('svg').cloneNode(true));const b=document.createElement('b');b.textContent=a.textContent.trim();const s=document.createElement('span');s.textContent=DESC[a.dataset.v]||'';c.append(i,b,s);g.appendChild(c)})}
 const show=v=>{
- if(!V[v])v='orders';
- if(!frames[v]){const f=document.createElement('iframe');f.src=V[v]+'?v=16';f.title=links.find(a=>a.dataset.v===v).textContent;f.onload=()=>theme(f);main.appendChild(f);frames[v]=f}
+ if(!V[v])v='home';
+ home.hidden=v!=='home';
+ app.classList.toggle('ishome',v==='home');
+ if(v==='home'){for(const k in frames)frames[k].hidden=true;links.forEach(a=>a.toggleAttribute('aria-current',a.dataset.v==='home'));links.forEach(a=>{if(a.dataset.v==='home')a.setAttribute('aria-current','page')});document.getElementById('cur').textContent='الرئيسية';close();return}
+ if(!frames[v]){const f=document.createElement('iframe');f.src=V[v]+'?v=17';f.title=links.find(a=>a.dataset.v===v).textContent;f.onload=()=>theme(f);main.appendChild(f);frames[v]=f}
  for(const k in frames)frames[k].hidden=k!==v;
  links.forEach(a=>a.removeAttribute('aria-current'));
  const a=links.find(a=>a.dataset.v===v);if(a)a.setAttribute('aria-current','page');
@@ -95,11 +156,14 @@ document.getElementById('shade').onclick=close;
 const tog=document.getElementById('tog');
 const mini=m=>{app.classList.toggle('mini',m);tog.setAttribute('aria-expanded',!m);try{localStorage.setItem('sideMini',m?'1':'0')}catch(e){}};
 tog.onclick=()=>mini(!app.classList.contains('mini'));
-try{if(localStorage.getItem('sideMini')==='1')mini(true)}catch(e){}
+
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 new MutationObserver(()=>Object.values(frames).forEach(theme)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 show(location.hash.slice(1));
 }
 </script>
-</body>
+<script>
+// وجوه خافتة تطلع من تحت لفوق في خلفية الرئيسية
+{const fx=document.getElementById('hfx');if(fx&&!matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<18;i++){const im=new Image();im.src='face.png';im.alt='';const s=40+Math.random()*110,dur=22+Math.random()*26;im.style.cssText='left:'+(Math.random()*96)+'%;width:'+s+'px;animation-duration:'+dur+'s;animation-delay:'+(-Math.random()*dur)+'s;--o:'+(0.12+Math.random()*0.10).toFixed(3)+';--r:'+((Math.random()*40-20)|0)+'deg';fx.appendChild(im)}}}
+</script></body>
 </html>
