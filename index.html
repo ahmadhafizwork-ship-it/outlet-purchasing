@@ -81,7 +81,7 @@ const links=[...document.querySelectorAll('#nav a')];
 const theme=f=>{try{const t=document.documentElement.getAttribute('data-theme'),r=f.contentDocument.documentElement;t?r.setAttribute('data-theme',t):r.removeAttribute('data-theme')}catch(e){}};
 const show=v=>{
  if(!V[v])v='orders';
- if(!frames[v]){const f=document.createElement('iframe');f.src=V[v]+'?v=11';f.title=links.find(a=>a.dataset.v===v).textContent;f.onload=()=>theme(f);main.appendChild(f);frames[v]=f}
+ if(!frames[v]){const f=document.createElement('iframe');f.src=V[v]+'?v=12';f.title=links.find(a=>a.dataset.v===v).textContent;f.onload=()=>theme(f);main.appendChild(f);frames[v]=f}
  for(const k in frames)frames[k].hidden=k!==v;
  links.forEach(a=>a.removeAttribute('aria-current'));
  const a=links.find(a=>a.dataset.v===v);if(a)a.setAttribute('aria-current','page');
