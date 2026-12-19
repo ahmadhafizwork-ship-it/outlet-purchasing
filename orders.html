@@ -27,7 +27,7 @@ button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:10px 1
 <style>.guide{background:rgba(238,32,139,.14);border:1px solid rgba(238,32,139,.45);border-radius:14px;padding:12px 16px;color:#fff;font-size:14.5px;line-height:1.7;max-width:380px;flex:1 1 300px}.guide b{display:block;color:#ff9fd0;font-size:15px;margin-bottom:2px}.guide p{margin:0!important;opacity:1!important;max-width:none!important;color:#f3e7ee!important}</style>
 <style>.gbtn{margin-top:10px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid #ee208b;background:#ee208b;color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.gbtn:hover{background:#c2185b}.gbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}.gmsg{display:block;font-size:12.5px;color:#ffd3ea;margin-top:4px;min-height:1em}</style>
 <style>.kpdf{position:fixed;bottom:12px;left:12px;z-index:50;display:flex;align-items:center;gap:8px;max-width:min(380px,calc(100vw - 24px));background:#c6f432;color:#141414;border:2px solid #141414;border-radius:12px;padding:6px 12px 6px 8px;font:600 13px/1.45 "IBM Plex Sans Arabic",Tahoma,sans-serif;text-decoration:none;opacity:.92;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:opacity .15s,transform .15s}.kpdf:hover,.kpdf:focus-visible{opacity:1;transform:translateY(-2px)}.kpdf:focus-visible{outline:3px solid #141414;outline-offset:2px}.kpdf b{color:#141414;background:#fff;border-radius:6px;padding:0 6px;direction:ltr}.kpdf i{display:flex;background:#fff;border-radius:8px;padding:2px}.kpdf svg{display:block}@media(max-width:600px){.kpdf{font-size:12px;padding:5px 8px;bottom:8px;left:8px}.kpdf span{display:none}}@media print{.kpdf{display:none}}</style>
-<style>.set label .calb{width:22px;height:22px;min-height:0;flex:none;align-self:center;box-sizing:border-box;display:inline-grid;place-items:center}.calb{width:22px;height:22px;border-radius:50%;border:1px solid #ee208b;background:#fff;font-size:12px;line-height:1;cursor:pointer;margin:0 4px 0 0;padding:0;vertical-align:middle}.calb[aria-expanded=true]{background:#ee208b}.calp{position:absolute;top:100%;right:0;z-index:30;background:#fff;border:1px solid #ee208b;border-radius:12px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:grid;gap:8px;min-width:230px}.calp[hidden]{display:none}.calp label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:500}.calp input{width:auto;flex:1}.calp p{margin:0;font-weight:700;color:#ee208b}</style><style>.shbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px}.shbar[hidden]{display:none}.shbar .hint{margin:0}.shbar .warn{color:#b45309;font-weight:700}.shbar .ok{color:#15803d;font-weight:700}</style></head>
+<style>.set label .calb{width:22px;height:22px;min-height:0;flex:none;align-self:center;box-sizing:border-box;display:inline-grid;place-items:center}.calb{width:22px;height:22px;border-radius:50%;border:1px solid #ee208b;background:#fff;font-size:12px;line-height:1;cursor:pointer;margin:0 4px 0 0;padding:0;vertical-align:middle}.calb[aria-expanded=true]{background:#ee208b}.calp{position:absolute;top:100%;right:0;z-index:30;background:#fff;border:1px solid #ee208b;border-radius:12px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:grid;gap:8px;min-width:230px}.calp[hidden]{display:none}.calp label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:500}.calp input{width:auto;flex:1}.calp p{margin:0;font-weight:700;color:#ee208b}</style></head>
 <body>
 
 <style>
@@ -176,7 +176,6 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
     <div><label for="step">تقريب صافي المورد<button type="button" class="info" aria-expanded="false" aria-label="شرح">i</button></label><input type="number" id="step" value="12" min="1"><span class="help bub" hidden>صافي طلب المورد = مجموع طلبات الفروع − رصيد مستودعات جدة، ويتقرب لأعلى لمضاعفات هالرقم. مثال: الصافي 50 والتقريب 12 ← 60. اكتب 1 بدون تقريب. الأجهزة تقريبها من القواعد المستخدمة.</span><div class="hint">12 درزن، 1 بدون تقريب</div></div>
   </div>
   <label class="chk"><input type="checkbox" id="useSheet" checked> أطبق فروع الموردين من ملف "جميع الموردين"</label>
-  <div class="shbar"><span id="shMsg" class="hint">جاري الاتصال بجوجل شيت…</span><button type="button" class="ghost" id="shRef">🔄 تحديث من الشيت</button></div>
 </section>
 
 <style>
@@ -635,67 +634,8 @@ let supList = E.SUPPLIER_BRANCHES;
 const saved = load();
 if (saved.supList) { try { supList = textToList(saved.supList); } catch (e) {} }
 $('supList').value = listToText(supList);
-
-// ---- فروع الموردين من جوجل شيت «جميع الموردين -2026» (قراءة فقط) ----
-const SHEET = { id: '19f7HeuT_RO0R8rkrGAqsYLZUiZpb1XK2ZZ_ORx90tIs', range: "'جميع الموردين -  احمد حافظ'!A1:H1000" };
-let manualList = supList, sheetList = null;
-function nrm(s) { return String(s == null ? '' : s).replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim(); }
-function sheetToList(values) {
-  const h = (values[0] || []).map(nrm);
-  const ci = h.indexOf(nrm('اسم الشركة')), ni = h.indexOf(nrm('رقم المورد')), bi = h.indexOf(nrm('تنزل في الفروع'));
-  if (ci < 0 || bi < 0) throw new Error('cols');
-  const out = [];
-  for (let r = 1; r < values.length; r++) {
-    const row = values[r] || [], name = String(row[ci] || '').trim(), br = String(row[bi] || '').trim(), num = String(row[ni] || '').trim();
-    if (!name || !br || /كل\s*الفروع/.test(br)) continue;
-    const keys = [name];
-    if (/^\d{4,}$/.test(num)) keys.push(num);
-    E.SUPPLIER_BRANCHES.forEach(e => { if (E.matchSupplier(name, [e]) || E.matchSupplier(e.name, [{ keys: [name] }])) e.keys.forEach(k => { if (keys.indexOf(k) < 0) keys.push(k); }); });
-    out.push({ name: name, keys: keys, br: br.replace(/,\s*/g, '، ') });
-  }
-  return out;
-}
-function shSet(cls, txt) { const m = $('shMsg'); m.className = 'hint ' + cls; m.textContent = txt; }
-function fmtT(ms) { try { return new Date(ms).toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return new Date(ms).toLocaleString(); } }
-function useList(list) { supList = list; if (st.rows) buildSuppliers(); }
-async function loadSheet(byClick) {
-  $('shRef').disabled = true; shSet('', 'جاري القراءة من جوجل شيت…');
-  try {
-    let cl = null; try { cl = __CL(); } catch (e) {}
-    const mcp = cl && cl.use ? await cl.use('mcp') : null;
-    if (!mcp) throw { code: 'unavailable' };
-    const res = await mcp.callTool('Google Sheets', 'get_values', { spreadsheetId: SHEET.id, range: SHEET.range }, { cache: false });
-    let p = res && res.payload;
-    if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) {} }
-    if ((!p || !p.values) && res && res.content) for (const c of res.content) { if (c.type === 'text') { try { const j = JSON.parse(c.text); if (j.values) { p = j; break; } } catch (e) {} } }
-    if (!p || !Array.isArray(p.values)) throw { code: 'shape' };
-    const list = sheetToList(p.values), at = Date.now();
-    sheetList = list; save({ sheetCache: { at: at, list: list } });
-    shSet('ok', '✔ من جوجل شيت: ' + list.length + ' مورد بفروع محددة (الباقي كل الفروع) · آخر قراءة ' + fmtT(at));
-    useList(list);
-  } catch (e) {
-    const c = load().sheetCache, code = e && e.code;
-    const why = code === 'unavailable' ? 'ربط جوجل شيت مو متاح هنا' : (code === 'approval_required' ? 'تحتاج توافق على ربط جوجل شيت' : (code === 'needs_reauth' ? 'تحتاج تعيد ربط حساب جوجل' : 'ما قدرت أقرأ الشيت'));
-    if (c && c.list) { sheetList = c.list; useList(c.list); shSet('warn', '⚠ ' + why + '، أشتغل على آخر نسخة من الشيت (' + fmtT(c.at) + ')'); }
-    else { useList(manualList); shSet('warn', '⚠ ' + why + '، أشتغل على القائمة اليدوية'); }
-  } finally { $('shRef').disabled = false; }
-}
-
-const STOP = /(^|\s)(شركه|شركة|مؤسسه|مؤسسة|موسسه|فرع|للتجاره|التجاريه|التجاري|للتجارة|التجارية|المحدوده|المحدودة|الدوليه|العالميه|شخص|واحد|سابقا|سابقاً|جديد|لمستحضرات|التجميل|مستحضرات)(?=\s|$)/g;
-function core(s) { return nrm(s).replace(/[()\-–_+،,.]/g, ' ').replace(/ه(?=\s|$)/g, 'ه').replace(STOP, ' ').replace(/\s+/g, ' ').trim(); }
-function matchSup(n) {
-  const e = E.matchSupplier(n, supList); if (e || !sheetList) return e;
-  const c = core(n); if (c.length < 4) return null;
-  for (const x of supList) { const k = core(x.name); if (k.length >= 4 && (c.indexOf(k) >= 0 || k.indexOf(c) >= 0)) return x; }
-  return null;
-}
-$('shRef').onclick = () => loadSheet(true);
-{ const c = load().sheetCache; if (c && c.list) { sheetList = c.list; supList = c.list; shSet('', 'آخر نسخة من الشيت (' + fmtT(c.at) + ')، جاري التحديث…'); } }
-{ let cl0 = null; try { cl0 = __CL(); } catch (e) {}
-  if (cl0 && cl0.use) setTimeout(() => loadSheet(false), 0);
-  else { document.querySelector('.shbar').hidden = true; sheetList = null; supList = manualList; } }
-$('saveList').onclick = () => { manualList = textToList($('supList').value); if (!sheetList) supList = manualList; save({ supList: $('supList').value }); $('listMsg').textContent = 'انحفظت (' + supList.length + ' مورد)'; if (st.rows) buildSuppliers(); };
-$('resetList').onclick = () => { manualList = E.SUPPLIER_BRANCHES; if (!sheetList) supList = manualList; $('supList').value = listToText(supList); save({ supList: null }); $('listMsg').textContent = 'رجعت للقائمة الأصلية'; if (st.rows) buildSuppliers(); };
+$('saveList').onclick = () => { supList = textToList($('supList').value); save({ supList: $('supList').value }); $('listMsg').textContent = 'انحفظت (' + supList.length + ' مورد)'; if (st.rows) buildSuppliers(); };
+$('resetList').onclick = () => { supList = E.SUPPLIER_BRANCHES; $('supList').value = listToText(supList); save({ supList: null }); $('listMsg').textContent = 'رجعت للقائمة الأصلية'; if (st.rows) buildSuppliers(); };
 ['repDays', 'ordDays', 'bestT', 'medT', 'step'].forEach(id => { if (saved[id] != null) $(id).value = saved[id]; $(id).addEventListener('change', () => save({ [id]: $(id).value })); });
 
 // ---- قراءة الملف ----
@@ -755,7 +695,7 @@ function buildSuppliers() {
   const names = Object.keys(by).sort((a, b) => by[b].sold - by[a].sold);
   $('supCount').textContent = names.length + ' مورد';
   $('sups').innerHTML = names.map((n, i) => {
-    const e = useSheet ? matchSup(n) : null;
+    const e = useSheet ? E.matchSupplier(n, supList) : null;
     const brs = old[n] && old[n].manual ? old[n].branches : E.parseBranches(e);
     const outside = by[n].rows.filter(r => r.sold > 0 && E.BRANCHES.some(b => b[0] === r.store) && brs.indexOf(r.store) < 0);
     const outBr = new Set(outside.map(r => r.store));
